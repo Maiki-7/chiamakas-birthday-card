@@ -204,7 +204,28 @@ h1 {
   font-size: 17px;
   cursor: pointer;
 }
+.music-control {
+  position: fixed;
+  left: 50%;
+  bottom: 18px;
+  transform: translateX(-50%);
+  z-index: 20;
+  padding: 11px 22px;
+  border: 1px solid #b99a79;
+  border-radius: 30px;
+  background: rgba(35, 8, 17, 0.94);
+  color: #f2dfcc;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 17px;
+  letter-spacing: 0.5px;
+  box-shadow: 0 4px 18px rgba(0,0,0,0.25);
+  cursor: pointer;
+}
 
+.music-control:focus-visible {
+  outline: 2px solid #c4d7a5;
+  outline-offset: 3px;
+}
 footer {
   padding: 20px;
   color: #b99a88;
@@ -327,8 +348,26 @@ function openMemory(number) {
 
 function closeMemory() {
   document.getElementById("memoryScreen").classList.remove("show");
+}function toggleMusic() {
+  const music = document.getElementById("birthdayMusic");
+  const button = document.getElementById("musicButton");
+
+  if (music.paused) {
+    music.play().then(() => {
+      button.textContent = "♫ Pause music";
+    }).catch(() => {
+      button.textContent = "♫ Tap to play music";
+    });
+  } else {
+    music.pause();
+    button.textContent = "♫ Tap to play music";
+  }
 }
 </script>
+<audio id="birthdayMusic" loop preload="none">
+  <source src="Faouzia_-_BIRTHDAY_Instrumental_by_Djancarlo_Shatunov_(mp3.pm).mp3" type="audio/mpeg">
+</audio>
 
+<button class="music-control" id="musicButton" type="button" onclick="toggleMusic()">♫ Tap to play music</button>
 </body>
 </html>
